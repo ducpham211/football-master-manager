@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation'
 
 import { createClient } from '@/lib/supabase/server'
 
-export async function login(formData: FormData) {
+export async function login(formData: FormData) { //formdata : dữ liệu gửi về form đăng nhập
   const supabase = await createClient()
 
   // type-casting here for convenience

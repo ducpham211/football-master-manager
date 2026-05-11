@@ -1,16 +1,25 @@
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/server'
 import prisma from '@/lib/prisma'
+import { Prisma } from '@prisma/client'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { PlusCircle, Trophy, Users, Calendar, LogIn, LogOut, UserPlus } from 'lucide-react'
 import { redirect } from 'next/navigation'
 
+type TournamentWithCounts = Prisma.TournamentGetPayload<{
+  include: {
+    _count: {
+      select: { teams: true; matches: true }
+    }
+  }
+}>
+
 export default async function HomePage() {
   const supabase = await createClient()
   const { data: { user } } = await supabase.auth.getUser()
 
-  let tournaments: any[] = []
+  let tournaments: TournamentWithCounts[] = []
   if (user) {
     tournaments = await prisma.tournament.findMany({
       where: { userId: user.id },

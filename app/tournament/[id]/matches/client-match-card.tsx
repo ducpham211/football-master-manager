@@ -98,7 +98,7 @@ export function ClientMatchCard({
           />
         )}
         
-        <CardContent className="p-4 flex flex-col items-center justify-center min-h-[140px]">
+        <CardContent className="p-4 flex flex-col items-center justify-center min-h-35">
           
           {/* Status Badges */}
           <div className="absolute top-3 left-3 flex gap-2">
@@ -133,7 +133,7 @@ export function ClientMatchCard({
               key={match.status}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              className="flex-shrink-0 flex items-center justify-center bg-muted rounded-md px-3 py-2 font-mono text-xl font-bold min-w-[70px]"
+              className="shrink-0 flex items-center justify-center bg-muted rounded-md px-3 py-2 font-mono text-xl font-bold min-w-[70px]"
             >
               {match.status === 'FINISHED' ? (
                 <span>{match.homeScore} - {match.awayScore}</span>
