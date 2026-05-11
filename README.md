@@ -3,9 +3,9 @@
   
   <br/>
   
-  # 🏆 Football Master Manager (Hệ thống Quản lý Giải đấu Bóng đá)
+  # 🏆 Football Master Manager
   
-  **Nền tảng cho phép người dùng tạo và quản lý các giải đấu bóng đá, với hệ thống tính điểm, xếp hạng và lên lịch thi đấu tự động.**
+  **A platform that allows users to create and manage football tournaments, featuring an automated points calculation, ranking, and match scheduling system.**
 
 [![Next.js](https://img.shields.io/badge/Next.js-14+-black.svg?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-18.x-blue.svg?logo=react)](https://reactjs.org/)
@@ -19,13 +19,13 @@
 
 ## ✨ Features
 
-- **Hệ thống xác thực (Auth)** an toàn qua Supabase Email & Password.
-- **Tạo giải đấu đa dạng** (League & Knockout) với tuỳ chỉnh số lượng đội bóng (tối đa 20 đội).
-- **Thuật toán Round-robin** tự động lên lịch thi đấu công bằng và chính xác.
-- **Bảng xếp hạng trực tiếp (Live Standings)** tính điểm tự động từ kết quả các trận đấu.
-- **Mô phỏng trận đấu (Match Simulation)** tự động dựa trên sức mạnh (power rating) của đội bóng.
-- **Giao diện hiện đại, tối ưu** với Dark mode, Shadcn UI, và Framer Motion animations.
-- **Bảo mật dữ liệu** người dùng qua Row Level Security (RLS) của PostgreSQL.
+- **Secure Authentication** via Supabase (Email & Password)
+- **Flexible Tournament Creation** (League & Knockout) with customizable team counts
+- **Round-robin Algorithm** for automatic, fair, and accurate match scheduling
+- **Live Standings & Leaderboard** with automated points calculation
+- **Automated Match Simulation** based on team power ratings
+- **Modern & Optimized UI** featuring Dark mode, Shadcn UI, and Framer Motion
+- **Data Security & Privacy** enforced by PostgreSQL Row Level Security (RLS)
 
 ## 🏗 Architecture
 
@@ -43,20 +43,20 @@ graph TD
 | Layer     | Technology                          |
 | :-------- | :---------------------------------- |
 | Frontend  | Next.js 14+ (App Router), TypeScript, Tailwind CSS |
-| UI Library| Shadcn UI, Lucide Icons, Framer Motion |
-| Backend   | Supabase (Auth, PostgreSQL, Storage) |
+| Backend   | Supabase (Auth, PostgreSQL, Storage)|
 | ORM       | Prisma                              |
+| UI/UX     | Shadcn UI, Lucide Icons, Framer Motion |
 | State     | React Query (TanStack Query), Zustand |
 
-## 🚀 Getting Started (Hướng dẫn cài đặt chi tiết)
+## 🚀 Getting Started
 
-**Yêu cầu hệ thống (Prerequisites):**
+**Prerequisites:**
 
-- **Node.js 18+** (Khuyến nghị dùng nvm)
-- **Supabase Project** (hoặc PostgreSQL 15+ local)
+- **Node.js 18+** (nvm recommended)
+- **Supabase Project** (or PostgreSQL 15+ local)
 - **Git**
 
-### Bước 1: Clone dự án và cài đặt dependencies
+### Step 1: Clone the repository and install dependencies
 
 ```bash
 git clone https://github.com/ducpham211/football-master-manager.git
@@ -64,9 +64,9 @@ cd football-master-manager
 npm install
 ```
 
-### Bước 2: Cấu hình biến môi trường
+### Step 2: Configure environment variables
 
-Tạo file `.env` tại thư mục gốc với các thông số kết nối Supabase của bạn:
+Create a `.env` file in the root directory with your Supabase connection parameters:
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://<your_project>.supabase.co
@@ -76,9 +76,9 @@ DATABASE_URL=postgresql://postgres:<password>@db.<your_project>.supabase.co:5432
 DIRECT_URL=postgresql://postgres:<password>@db.<your_project>.supabase.co:5432/postgres
 ```
 
-### Bước 3: Khởi tạo cơ sở dữ liệu với Prisma
+### Step 3: Initialize database with Prisma
 
-Chạy các lệnh sau để tạo bảng, áp dụng schema và seed dữ liệu mẫu vào database:
+Run the following commands to create tables, apply the schema, and seed sample data into the database:
 
 ```bash
 npx prisma generate
@@ -86,50 +86,52 @@ npx prisma migrate dev --name init
 npx prisma db seed
 ```
 
-> **Lưu ý:** Đừng quên chạy các SQL scripts trên Supabase SQL Editor để cấu hình Trigger đồng bộ User và Row Level Security (RLS) được đề cập trong tài liệu kiến trúc.
+> **Note:** Do not forget to run the SQL scripts in the Supabase SQL Editor to configure the User Synchronization Trigger and Row Level Security (RLS) mentioned in the architecture documentation.
 
-### Bước 4: Khởi chạy ứng dụng
+### Step 4: Run the application
 
 ```bash
 npm run dev
-# Mở trình duyệt tại http://localhost:3000
+# Open your browser at http://localhost:3000
 ```
 
 ## ⚙️ Environment Variables
 
-| Variable            | Description                     |
-| :------------------ | :------------------------------ |
-| `NEXT_PUBLIC_SUPABASE_URL` | URL kết nối đến Supabase project |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY`| Public Key dùng cho Client-side |
-| `SUPABASE_SERVICE_ROLE_KEY` | Secret Key dùng cho các tác vụ quản trị Server-side |
-| `DATABASE_URL`      | Connection string cho Prisma (hỗ trợ connection pooling) |
-| `DIRECT_URL`        | Connection string trực tiếp dùng cho Prisma Migration |
+| Variable                        | Description                                           |
+| :------------------------------ | :---------------------------------------------------- |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Supabase API URL                                      |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public Key for Client-side requests                   |
+| `SUPABASE_SERVICE_ROLE_KEY`     | Secret Key for Server-side administrative tasks       |
+| `DATABASE_URL`                  | Prisma connection string (supports connection pooling)|
+| `DIRECT_URL`                    | Direct connection string for Prisma Migrations        |
 
-## 📂 Project Structure (Cấu trúc dự án)
+## 📂 Project Structure
+
+The system is organized following the Next.js App Router architecture:
 
 ```text
 football-master-manager/
 ├── app/
-│   ├── (auth)/         # Các trang đăng nhập, đăng ký
-│   ├── dashboard/      # Trang quản lý giải đấu của người dùng
-│   └── tournament/     # Chức năng tạo và chi tiết giải đấu (lịch, xếp hạng)
-├── components/         # Các thành phần UI tái sử dụng (Shadcn, Form, Card)
+│   ├── (auth)/         # Login and Registration pages
+│   ├── dashboard/      # User's tournament list management page
+│   └── tournament/     # Tournament details interface (Match Schedule, Standings)
+├── components/         # Shared UI components (Shadcn, Form, Card...)
 ├── lib/
-│   ├── supabase/       # Cấu hình Supabase Client & Server
-│   └── ...             # Các thuật toán cốt lõi (xếp lịch, tính điểm, mô phỏng)
-├── prisma/             # Schema thiết kế DB và script seed dữ liệu
-├── middleware.ts       # Bảo vệ các routes yêu cầu xác thực
-└── tailwind.config.ts  # Cấu hình màu sắc, theme và UI framework
+│   ├── supabase/       # Supabase connection configuration for Client & Server
+│   └── ...             # Core algorithms handling tournament logic
+├── prisma/             # Database schema declarations and data seed scripts
+├── middleware.ts       # Middleware to protect routes requiring authentication
+└── tailwind.config.ts  # Color system and UI framework configuration
 ```
 
 ## 🔌 Core Logic Overview
 
 | Module | File | Description |
 | :----- | :--- | :---------- |
-| **Scheduler** | `lib/tournament-scheduler.ts` | Thuật toán sinh lịch thi đấu Round-robin tự động. |
-| **Standings** | `lib/standings-calculator.ts` | Logic tính điểm, hệ số và xếp hạng đội bóng. |
-| **Simulator** | `lib/match-simulator.ts` | Xử lý tỷ lệ thắng/thua dựa trên Power Rating. |
-| **Database**  | `prisma/schema.prisma` | Khai báo các Entities (User, Tournament, Team, Match). |
+| **Scheduler** | `lib/tournament-scheduler.ts` | Automatic Round-robin match scheduling algorithm. |
+| **Standings** | `lib/standings-calculator.ts` | Point calculation, goal difference, and team ranking logic. |
+| **Simulator** | `lib/match-simulator.ts` | Match outcome simulation based on team power ratings. |
+| **Database**  | `prisma/schema.prisma` | Entity declarations (User, Tournament, Team, Match). |
 
 ## ✍️ Author
 
